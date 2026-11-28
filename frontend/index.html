@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nischal &amp; Mahak — Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="gate-locked">
+  <!-- Background Audio -->
+  <audio id="bgMusic" src="/assets/audio/song.mp3" loop preload="auto"></audio>
+
+  <!-- Confetti Overlay Canvas -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- ==================== 1. OPENING WAX-SEAL GATE ==================== -->
+  <section id="openingGate" class="opening-gate" aria-label="Wedding Invitation Cover">
+    <!-- Top-Left Gold Botanical Branch -->
+    <svg class="gate-botanical gate-botanical--tl" viewBox="0 0 220 320" fill="none" aria-hidden="true">
+      <path d="M18 10C48 75 74 152 84 285" stroke="#D8AF72" stroke-width="1.35" stroke-linecap="round" />
+      <path d="M44 68C22 58 10 40 14 22C31 27 44 45 44 68Z" stroke="#D8AF72" stroke-width="1.2" />
+      <path d="M56 105C82 88 106 84 124 92C112 108 86 113 56 105Z" stroke="#D8AF72" stroke-width="1.2" />
+      <path d="M66 142C38 134 20 116 20 96C40 101 58 119 66 142Z" stroke="#D8AF72" stroke-width="1.2" />
+      <path d="M74 178C104 162 128 160 146 170C131 186 104 189 74 178Z" stroke="#D8AF72" stroke-width="1.2" />
+      <path d="M80 215C50 208 32 192 32 172C52 178 70 194 80 215Z" stroke="#D8AF72" stroke-width="1.2" />
+      <path d="M83 248C108 236 128 236 142 246C128 258 106 259 83 248Z" stroke="#D8AF72" stroke-width="1.2" />
+    </svg>
+
+    <!-- Bottom-Right Gold Botanical Branch -->
+    <svg class="gate-botanical gate-botanical--br" viewBox="0 0 220 320" fill="none" aria-hidden="true">
+      <path d="M18 10C48 75 74 152 84 285" stroke="#D8AF72" stroke-width="1.35" stroke-linecap="round" />
+      <path d="M44 68C22 58 10 40 14 22C31 27 44 45 44 68Z" stroke="#D8AF72" stroke-width="1.2" />
+      <path d="M56 105C82 88 106 84 124 92C112 108 86 113 56 105Z" stroke="#D8AF72" stroke-width="1.2" />
+      <path d="M66 142C38 134 20 116 20 96C40 101 58 119 66 142Z" stroke="#D8AF72" stroke-width="1.2" />
+      <path d="M74 178C104 162 128 160 146 170C131 186 104 189 74 178Z" stroke="#D8AF72" stroke-width="1.2" />
+      <path d="M80 215C50 208 32 192 32 172C52 178 70 194 80 215Z" stroke="#D8AF72" stroke-width="1.2" />
+      <path d="M83 248C108 236 128 236 142 246C128 258 106 259 83 248Z" stroke="#D8AF72" stroke-width="1.2" />
+    </svg>
+
+    <div class="gate-inner">
+      <p class="gate-eyebrow gate-anim" style="--delay: 0.1s" id="gateEyebrow">TWO HEARTS, ONE FOREVER</p>
+      <p class="gate-subtitle gate-anim" style="--delay: 0.25s" id="gateSubtitle">
+        A beautiful journey begins with love, laughter,<br />and a lifetime of togetherness.
+      </p>
+      <h1 class="gate-names gate-anim" style="--delay: 0.4s">
+        <span id="gateGroom">Nischal</span>
+        <span class="gate-amp">&amp;</span>
+        <span id="gateBride">Mahak</span>
+      </h1>
+
+      <!-- Interactive Envelope + Diagonal Ribbon + Wax Seal -->
+      <div class="envelope-stage gate-anim" style="--delay: 0.55s">
+        <button id="sealTrigger" class="envelope-wrapper" type="button" aria-label="Tap the wax seal to open invitation">
+          <div class="envelope-card">
+            <!-- Inner Rising Invitation Slip -->
+            <div class="envelope-insert">
+              <span class="insert-monogram">N &amp; M</span>
+              <span class="insert-date">31 · 01 · 2027</span>
+            </div>
+
+            <!-- Envelope Pocket Folds -->
+            <div class="envelope-pocket-left"></div>
+            <div class="envelope-pocket-right"></div>
+            <div class="envelope-pocket-bottom"></div>
+
+            <!-- Top Triangular Flap -->
+            <div class="envelope-flap"></div>
+
+            <!-- Diagonal Burgundy Satin Ribbon -->
+            <div class="envelope-ribbon envelope-ribbon--top"></div>
+            <div class="envelope-ribbon envelope-ribbon--bottom"></div>
+
+            <!-- Embossed Burgundy & Gold Rose Wax Seal -->
+            <div class="wax-seal">
+              <div class="wax-seal__rim">
+                <svg class="wax-seal__rose" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <circle cx="32" cy="32" r="24" stroke="#E8C78B" stroke-width="0.9" stroke-dasharray="2 2" />
+                  <path
+                    d="M32 17C27 17 24 21 24 25C24 29 28 32 32 32C36 32 40 29 40 25C40 21 37 17 32 17ZM32 21C34.5 21 36 22.8 36 25C36 27.2 34.5 29 32 29C29.5 29 28 27.2 28 25C28 22.8 29.5 21 32 21Z"
+                    fill="#E8C78B"
+                  />
+                  <path
+                    d="M21 27C19 32 22 38 28 39.5M43 27C45 32 42 38 36 39.5M32 32V48M32 41C27 40 24 43 23 46C27 46 30 44.5 32 41ZM32 43C37 42 40 45 41 48C37 48 34 46.5 32 43Z"
+                    stroke="#E8C78B"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </button>
+      </div>
+
+      <p class="gate-prompt gate-anim" style="--delay: 0.7s" id="gatePrompt">Tap the seal to open</p>
+      <p class="gate-stamp gate-anim" style="--delay: 0.85s" id="gateStamp">JANUARY 31, 2027 · SIDDHARTHNAGAR, INDIA</p>
+    </div>
+
+    <button id="skipGateBtn" class="skip-pill" type="button">SKIP</button>
+  </section>
+
+  <!-- ==================== FLOATING CONTROLS (POST-SEAL) ==================== -->
+  <button id="musicToggleBtn" class="floating-music-btn" type="button" aria-label="Toggle background music" title="Music">
+    <span class="music-bars" aria-hidden="true">
+      <i></i><i></i><i></i>
+    </span>
+    <span class="music-label">MUSIC</span>
+  </button>
+
+  <a href="#top" id="scrollTopBtn" class="floating-top-btn" aria-label="Scroll to top" title="Back to top">
+    ↑
+  </a>
+
+  <!-- ==================== MAIN INVITATION CONTENT ==================== -->
+  <main id="mainInvitation" class="invitation-main">
+    <!-- Decorative Reusable Baby's Breath & Gold Foliage SVG Definitions -->
+    <svg class="svg-defs" aria-hidden="true">
+      <defs>
+        <g id="floralSprig">
+          <!-- Gold Stem & Leaves -->
+          <path d="M12 145C28 104 54 62 96 18" stroke="#C59F63" stroke-width="1.2" stroke-linecap="round" fill="none" />
+          <path d="M36 108C20 103 12 91 14 78C26 83 34 94 36 108Z" fill="#DFC394" fill-opacity="0.55" stroke="#C59F63" stroke-width="0.9" />
+          <path d="M55 82C72 78 86 83 94 94C80 97 66 93 55 82Z" fill="#DFC394" fill-opacity="0.55" stroke="#C59F63" stroke-width="0.9" />
+          <path d="M72 54C58 48 52 36 55 24C66 29 72 40 72 54Z" fill="#DFC394" fill-opacity="0.55" stroke="#C59F63" stroke-width="0.9" />
+          <path d="M44 96L26 68M64 68L88 46M80 38L104 30" stroke="#C59F63" stroke-width="0.85" stroke-linecap="round" />
+          <!-- Tiny Cream / Ivory Baby's Breath Blossoms -->
+          <g class="blossom">
+            <circle cx="26" cy="68" r="4.2" fill="#FFFDF9" stroke="#D6B57C" stroke-width="0.8" />
+            <circle cx="26" cy="68" r="1.3" fill="#C9A368" />
+          </g>
+          <g class="blossom">
+            <circle cx="20" cy="58" r="3.2" fill="#FFFDF9" stroke="#D6B57C" stroke-width="0.8" />
+            <circle cx="20" cy="58" r="1" fill="#C9A368" />
+          </g>
+          <g class="blossom">
+            <circle cx="88" cy="46" r="4.4" fill="#FFFDF9" stroke="#D6B57C" stroke-width="0.8" />
+            <circle cx="88" cy="46" r="1.4" fill="#C9A368" />
+          </g>
+          <g class="blossom">
+            <circle cx="97" cy="53" r="3.1" fill="#FFFDF9" stroke="#D6B57C" stroke-width="0.8" />
+            <circle cx="97" cy="53" r="1" fill="#C9A368" />
+          </g>
+          <g class="blossom">
+            <circle cx="96" cy="18" r="4.5" fill="#FFFDF9" stroke="#D6B57C" stroke-width="0.8" />
+            <circle cx="96" cy="18" r="1.4" fill="#C9A368" />
+          </g>
+          <g class="blossom">
+            <circle cx="105" cy="29" r="3.4" fill="#FFFDF9" stroke="#D6B57C" stroke-width="0.8" />
+            <circle cx="105" cy="29" r="1.1" fill="#C9A368" />
+          </g>
+          <g class="blossom">
+            <circle cx="84" cy="14" r="3" fill="#FFFDF9" stroke="#D6B57C" stroke-width="0.8" />
+          </g>
+        </g>
+
+        <g id="sectionOrnament">
+          <line x1="0" y1="8" x2="36" y2="8" stroke="#C59F63" stroke-width="0.9" />
+          <path d="M46 2L51 8L46 14L41 8Z" stroke="#C59F63" stroke-width="1" fill="#F6EFE6" />
+          <circle cx="46" cy="8" r="1.6" fill="#C59F63" />
+          <line x1="56" y1="8" x2="92" y2="8" stroke="#C59F63" stroke-width="0.9" />
+        </g>
+      </defs>
+    </svg>
+
+    <!-- ==================== 2. HERO / FORMAL INVITATION CARD ==================== -->
+    <section id="top" class="section section--ivory hero-section">
+      <!-- Subtle Oversized Watermark Date Echoing Reference Theme -->
+      <div class="hero-watermark" aria-hidden="true">
+        <span>31</span>
+        <span>01</span>
+        <span>27</span>
+      </div>
+
+      <div class="container">
+        <div class="formal-card">
+          <!-- Corner Baby's Breath & Gold Leaves -->
+          <svg class="card-floral card-floral--tl" viewBox="0 0 120 160" aria-hidden="true">
+            <use href="#floralSprig" />
+          </svg>
+          <svg class="card-floral card-floral--br" viewBox="0 0 120 160" aria-hidden="true">
+            <use href="#floralSprig" />
+          </svg>
+
+          <p class="eyebrow hero-stagger" style="--step: 1" id="heroEyebrow">TOGETHER WITH THEIR FAMILIES</p>
+          <svg class="ornament hero-stagger" style="--step: 1" viewBox="0 0 92 16" aria-hidden="true">
+            <use href="#sectionOrnament" />
+          </svg>
+
+          <h2 class="hero-couple-names">
+            <span class="hero-name hero-stagger" style="--step: 2" id="heroGroom">Nischal</span>
+            <span class="hero-and hero-stagger" style="--step: 2">&amp;</span>
+            <span class="hero-name hero-stagger" style="--step: 3" id="heroBride">Mahak</span>
+          </h2>
+
+          <p class="hero-invite-line hero-stagger" style="--step: 4" id="heroInviteLine">
+            REQUEST THE PLEASURE OF YOUR COMPANY
+          </p>
+
+          <div class="hero-date-pill hero-stagger" style="--step: 5" id="heroDatePill">
+            SUNDAY, JANUARY 31, 2027 · 6:00 PM ONWARDS
+          </div>
+
+          <p class="hero-guest-line hero-stagger" style="--step: 6" id="heroGuestLine">
+            Dear Guest, your presence would mean the world to us
+          </p>
+        </div>
+
+        <!-- Framed Hero Couple Portrait Below Card -->
+        <div class="hero-portrait-wrap reveal-on-scroll">
+          <svg class="portrait-floral portrait-floral--left" viewBox="0 0 120 160" aria-hidden="true">
+            <use href="#floralSprig" />
+          </svg>
+          <svg class="portrait-floral portrait-floral--right" viewBox="0 0 120 160" aria-hidden="true">
+            <use href="#floralSprig" />
+          </svg>
+
+          <figure class="gold-bracket-frame hero-portrait-frame">
+            <span class="bracket bracket--tl"></span>
+            <span class="bracket bracket--tr"></span>
+            <span class="bracket bracket--bl"></span>
+            <span class="bracket bracket--br"></span>
+            <img
+              id="heroCoupleImg"
+              src="/assets/images/img_1.jpg"
+              alt="Nischal and Mahak"
+              loading="eager"
+            />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. THE COUPLE ==================== -->
+    <section id="couple" class="section section--blush couple-section">
+      <div class="container">
+        <header class="section-header reveal-on-scroll">
+          <p class="eyebrow">THE COUPLE</p>
+          <svg class="ornament" viewBox="0 0 92 16" aria-hidden="true">
+            <use href="#sectionOrnament" />
+          </svg>
+          <h2 class="section-title">Two Souls, One Journey</h2>
+        </header>
+
+        <div class="couple-grid">
+          <!-- Groom -->
+          <article class="couple-profile reveal-on-scroll" style="--reveal-delay: 0.05s">
+            <div class="profile-frame-shell">
+              <svg class="profile-floral profile-floral--tl" viewBox="0 0 120 160" aria-hidden="true">
+                <use href="#floralSprig" />
+              </svg>
+              <figure class="gold-bracket-frame couple-portrait-frame">
+                <span class="bracket bracket--tl"></span>
+                <span class="bracket bracket--tr"></span>
+                <span class="bracket bracket--bl"></span>
+                <span class="bracket bracket--br"></span>
+                <img id="groomImg" src="/assets/images/img_5.jpg" alt="Nischal Srivastav" loading="lazy" />
+              </figure>
+            </div>
+            <h3 class="couple-script-name" id="groomFullName">Nischal Srivastav</h3>
+            <p class="couple-relation" id="groomRelation">Son of</p>
+            <p class="couple-parents" id="groomParents">Umesh Chandra Srivastav &amp; Suchitra Srivastav</p>
+          </article>
+
+          <!-- Centered Interlocking Wedding Rings Emblem -->
+          <div class="couple-rings reveal-on-scroll" aria-hidden="true">
+            <svg viewBox="0 0 88 54" fill="none">
+              <circle cx="33" cy="29" r="16" stroke="#C59F63" stroke-width="1.5" />
+              <circle cx="55" cy="29" r="16" stroke="#C59F63" stroke-width="1.5" />
+              <path d="M55 9L59 13L55 17L51 13Z" stroke="#C59F63" stroke-width="1.2" fill="#F6EFE6" />
+            </svg>
+          </div>
+
+          <!-- Bride -->
+          <article class="couple-profile reveal-on-scroll" style="--reveal-delay: 0.15s">
+            <div class="profile-frame-shell">
+              <svg class="profile-floral profile-floral--br" viewBox="0 0 120 160" aria-hidden="true">
+                <use href="#floralSprig" />
+              </svg>
+              <figure class="gold-bracket-frame couple-portrait-frame">
+                <span class="bracket bracket--tl"></span>
+                <span class="bracket bracket--tr"></span>
+                <span class="bracket bracket--bl"></span>
+                <span class="bracket bracket--br"></span>
+                <img id="brideImg" src="/assets/images/img_3.jpg" alt="Mahak Srivastava" loading="lazy" />
+              </figure>
+            </div>
+            <h3 class="couple-script-name" id="brideFullName">Mahak Srivastava</h3>
+            <p class="couple-relation" id="brideRelation">Daughter of</p>
+            <p class="couple-parents" id="brideParents">Ajay Kumar Srivastav &amp; Sandhya Srivastava</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. JOIN US IN OUR JOY ==================== -->
+    <section id="celebrations" class="section section--ivory celebrations-section">
+      <div class="container">
+        <header class="section-header reveal-on-scroll">
+          <p class="eyebrow">THE CELEBRATIONS</p>
+          <svg class="ornament" viewBox="0 0 92 16" aria-hidden="true">
+            <use href="#sectionOrnament" />
+          </svg>
+          <h2 class="section-title">Join Us in Our Joy</h2>
+        </header>
+
+        <!-- Top Row: Mehendi (Left) & Haldi (Right) -->
+        <div class="events-top-grid">
+          <!-- Mehendi Card -->
+          <article class="event-card event-card--featured reveal-on-scroll" style="--reveal-delay: 0.05s">
+            <svg class="event-floral event-floral--tl" viewBox="0 0 120 160" aria-hidden="true">
+              <use href="#floralSprig" />
+            </svg>
+            <div class="event-photo-box">
+              <img id="mehendiImg" src="/assets/images/mehndi.jpg" alt="Mehendi Celebration" loading="lazy" />
+            </div>
+            <div class="event-body">
+              <span class="event-tag">PRE-WEDDING</span>
+              <h3 class="event-title" id="mehendiTitle">Mehendi</h3>
+              <p class="event-date" id="mehendiDate">Friday, January 29, 2027</p>
+              <p class="event-time" id="mehendiTime">5:00 PM</p>
+              <div class="event-divider"></div>
+              <p class="event-venue" id="mehendiVenue">Hometown</p>
+              <p class="event-city" id="mehendiCity">Siddharthnagar, Uttar Pradesh</p>
+              <a
+                id="mehendiMapBtn"
+                class="btn-outline-gold"
+                href="https://www.google.com/maps/search/?api=1&query=Siddharthnagar%2C+Uttar+Pradesh+272207"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GET DIRECTIONS
+              </a>
+            </div>
+          </article>
+
+          <!-- Haldi Card -->
+          <article class="event-card event-card--featured reveal-on-scroll" style="--reveal-delay: 0.15s">
+            <svg class="event-floral event-floral--tr" viewBox="0 0 120 160" aria-hidden="true">
+              <use href="#floralSprig" />
+            </svg>
+            <div class="event-photo-box">
+              <img id="haldiImg" src="/assets/images/haldi.jpg" alt="Haldi Ceremony" loading="lazy" />
+            </div>
+            <div class="event-body">
+              <span class="event-tag">PRE-WEDDING</span>
+              <h3 class="event-title" id="haldiTitle">Haldi Ceremony</h3>
+              <p class="event-date" id="haldiDate">Saturday, January 30, 2027</p>
+              <p class="event-time" id="haldiTime">11:00 AM</p>
+              <div class="event-divider"></div>
+              <p class="event-venue" id="haldiVenue">Hometown</p>
+              <p class="event-city" id="haldiCity">Siddharthnagar, Uttar Pradesh</p>
+              <a
+                id="haldiMapBtn"
+                class="btn-outline-gold"
+                href="https://www.google.com/maps/search/?api=1&query=Siddharthnagar%2C+Uttar+Pradesh+272207"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GET DIRECTIONS
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Bottom Row: Centered Wedding Card with Reserved Photo Slot -->
+        <div class="events-bottom-row">
+          <article class="event-card event-card--wedding reveal-on-scroll" style="--reveal-delay: 0.2s">
+            <svg class="event-floral event-floral--tl" viewBox="0 0 120 160" aria-hidden="true">
+              <use href="#floralSprig" />
+            </svg>
+            <svg class="event-floral event-floral--br" viewBox="0 0 120 160" aria-hidden="true">
+              <use href="#floralSprig" />
+            </svg>
+
+            <div class="event-photo-box event-photo-box--wedding" id="weddingPhotoBox">
+              <img
+                id="weddingImg"
+                src="/assets/images/wedding.jpg"
+                alt="Wedding Ceremony"
+                loading="lazy"
+                onerror="this.parentElement.classList.add('is-reserved'); this.style.display='none';"
+              />
+              <div class="reserved-photo-placeholder" aria-hidden="true">
+                <span class="reserved-monogram">N &amp; M</span>
+                <span class="reserved-caption">THE WEDDING CEREMONY</span>
+                <span class="reserved-sub">January 31, 2027</span>
+              </div>
+            </div>
+
+            <div class="event-body">
+              <span class="event-tag">THE MAIN CEREMONY</span>
+              <h3 class="event-title" id="weddingTitle">Wedding</h3>
+              <p class="event-date" id="weddingDate">Sunday, January 31, 2027</p>
+              <p class="event-time" id="weddingTime">6:00 PM Onwards</p>
+              <div class="event-divider"></div>
+              <p class="event-venue" id="weddingVenue">Royal Green's the Party Lawn</p>
+              <p class="event-city" id="weddingAddress">
+                Police Line, Jagdishpur Khurd, Siddharthnagar, Uttar Pradesh, 272207
+              </p>
+              <a
+                id="weddingMapBtn"
+                class="btn-outline-gold"
+                href="https://www.google.com/maps/search/?api=1&query=Royal+Green%27s+the+Party+Lawn%2C+Police+Line%2C+Jagdishpur+Khurd%2C+Siddharthnagar%2C+Uttar+Pradesh+272207"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GET DIRECTIONS
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. COUNTING DOWN TO FOREVER ==================== -->
+    <section id="countdown" class="section section--blush countdown-section">
+      <div class="container">
+        <header class="section-header reveal-on-scroll">
+          <p class="eyebrow">SAVE THE DATE</p>
+          <svg class="ornament" viewBox="0 0 92 16" aria-hidden="true">
+            <use href="#sectionOrnament" />
+          </svg>
+          <h2 class="section-title">Counting Down To Forever</h2>
+        </header>
+
+        <div class="countdown-grid reveal-on-scroll">
+          <div class="countdown-box">
+            <span class="countdown-value" id="cdDays">00</span>
+            <span class="countdown-label">DAYS</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-value" id="cdHours">00</span>
+            <span class="countdown-label">HOURS</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-value" id="cdMinutes">00</span>
+            <span class="countdown-label">MINUTES</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-value" id="cdSeconds">00</span>
+            <span class="countdown-label">SECONDS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. CAPTURED MOMENTS (3 + 3 + 1 LARGER GALLERY) ==================== -->
+    <section id="memories" class="section section--ivory memories-section">
+      <div class="container container--wide">
+        <header class="section-header reveal-on-scroll">
+          <p class="eyebrow">OUR MEMORIES</p>
+          <svg class="ornament" viewBox="0 0 92 16" aria-hidden="true">
+            <use href="#sectionOrnament" />
+          </svg>
+          <h2 class="section-title">Captured Moments</h2>
+        </header>
+
+        <div id="memoriesGrid" class="memories-grid">
+          <figure class="memory-card reveal-on-scroll" style="--reveal-delay: 0.05s">
+            <img src="/assets/images/img_6.jpg" alt="Nischal candid evening moment" loading="lazy" />
+          </figure>
+          <figure class="memory-card reveal-on-scroll" style="--reveal-delay: 0.12s">
+            <img src="/assets/images/img_7.jpg" alt="Nischal and Mahak together on stage" loading="lazy" />
+          </figure>
+          <figure class="memory-card reveal-on-scroll" style="--reveal-delay: 0.19s">
+            <img src="/assets/images/img_8.jpg" alt="Nischal and Mahak temple visit" loading="lazy" />
+          </figure>
+          <figure class="memory-card reveal-on-scroll" style="--reveal-delay: 0.05s">
+            <img src="/assets/images/img_10.jpg" alt="Nischal portrait in black sherwani" loading="lazy" />
+          </figure>
+          <figure class="memory-card reveal-on-scroll" style="--reveal-delay: 0.12s">
+            <img src="/assets/images/img-9.jpg" alt="Mahak twirling in champagne lehenga" loading="lazy" />
+          </figure>
+          <figure class="memory-card reveal-on-scroll" style="--reveal-delay: 0.19s">
+            <img src="/assets/images/img_2.jpg" alt="Mahak smiling in red striped attire" loading="lazy" />
+          </figure>
+          <figure class="memory-card reveal-on-scroll" style="--reveal-delay: 0.08s">
+            <img src="/assets/images/img_11.jpg" alt="Mahak in floral pink and maroon ensemble" loading="lazy" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. THE VENUE ==================== -->
+    <section id="venue" class="section section--blush venue-section">
+      <div class="container">
+        <header class="section-header reveal-on-scroll">
+          <p class="eyebrow">LOCATION</p>
+          <svg class="ornament" viewBox="0 0 92 16" aria-hidden="true">
+            <use href="#sectionOrnament" />
+          </svg>
+          <h2 class="section-title">The Venue</h2>
+        </header>
+
+        <div class="venue-card reveal-on-scroll">
+          <svg class="venue-floral venue-floral--tl" viewBox="0 0 120 160" aria-hidden="true">
+            <use href="#floralSprig" />
+          </svg>
+          <svg class="venue-floral venue-floral--br" viewBox="0 0 120 160" aria-hidden="true">
+            <use href="#floralSprig" />
+          </svg>
+
+          <div class="venue-pin" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path
+                d="M16 3C10.48 3 6 7.48 6 13C6 20.5 16 29 16 29C16 29 26 20.5 26 13C26 7.48 21.52 3 16 3Z"
+                stroke="#C59F63"
+                stroke-width="1.5"
+              />
+              <circle cx="16" cy="13" r="3.5" stroke="#C59F63" stroke-width="1.5" />
+            </svg>
+          </div>
+
+          <h3 class="venue-script-name" id="mainVenueName">Royal Green's the Party Lawn</h3>
+          <p class="venue-address" id="mainVenueAddress">
+            Police Line, Jagdishpur Khurd, Siddharthnagar, Uttar Pradesh, 272207
+          </p>
+
+          <a
+            id="mainVenueMapBtn"
+            class="btn-solid-burgundy"
+            href="https://www.google.com/maps/search/?api=1&query=Royal+Green%27s+the+Party+Lawn%2C+Police+Line%2C+Jagdishpur+Khurd%2C+Siddharthnagar%2C+Uttar+Pradesh+272207"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GET DIRECTIONS
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. FOOTER ==================== -->
+    <footer class="site-footer">
+      <div class="container">
+        <p class="footer-names">Nischal &amp; Mahak</p>
+        <p class="footer-note">
+          With love and gratitude, we thank you for being part of our story.
+        </p>
+        <p class="footer-meta">JANUARY 31, 2027 · SIDDHARTHNAGAR, UTTAR PRADESH</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Lightbox Modal for Gallery Photos -->
+  <div id="photoLightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="Enlarged wedding memory">
+    <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Close image">×</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
