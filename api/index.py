@@ -1,12 +1,7 @@
-from pathlib import Path
 from urllib.parse import quote_plus
 from fastapi import FastAPI, Query
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
-from fastapi.staticfiles import StaticFiles
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-FRONTEND_DIR = BASE_DIR / "frontend"
 
 app = FastAPI(
     title="Nischal & Mahak Wedding Invitation API",
@@ -135,22 +130,3 @@ def get_invitation(to: str = Query(default="Guest", max_length=80)):
     }
 
 
-if (FRONTEND_DIR / "assets").exists():
-    app.mount("/assets", StaticFiles(directory=FRONTEND_DIR / "assets"), name="assets")
-if (FRONTEND_DIR / "css").exists():
-    app.mount("/css", StaticFiles(directory=FRONTEND_DIR / "css"), name="css")
-if (FRONTEND_DIR / "js").exists():
-    app.mount("/js", StaticFiles(directory=FRONTEND_DIR / "js"), name="js")
-
-
-@app.get("/")
-def serve_home():
-    return FileResponse(FRONTEND_DIR / "index.html")
-
-
-@app.get("/{full_path:path}")
-def serve_spa_fallback(full_path: str):
-    candidate = FRONTEND_DIR / full_path
-    if full_path and candidate.exists() and candidate.is_file():
-        return FileResponse(candidate)
-    return FileResponse(FRONTEND_DIR / "index.html")
