@@ -1402,3 +1402,76 @@ body.invitation-opened .hero-stagger {
     right: -10px;
   }
 }
+
+/* ---- Wedding card: deep red theme ---- */
+.event-card--wedding {
+  background: linear-gradient(160deg, #5e0d15 0%, #3b070a 70%, #290406 100%);
+  border-color: var(--gate-gold-muted);
+  box-shadow: 0 18px 44px rgba(41, 4, 6, 0.35);
+}
+
+.event-card--wedding:hover {
+  border-color: var(--gate-gold);
+  box-shadow: 0 26px 56px rgba(41, 4, 6, 0.5);
+}
+
+.event-card--wedding .event-photo-box {
+  border-bottom-color: var(--gate-gold-muted);
+  background: #290406;
+}
+
+.event-card--wedding .event-tag {
+  color: var(--gate-gold);
+}
+
+.event-card--wedding .event-title {
+  color: var(--envelope-ivory);
+}
+
+.event-card--wedding .event-date {
+  color: var(--envelope-ivory);
+}
+
+.event-card--wedding .event-time {
+  color: var(--gate-gold);
+}
+
+.event-card--wedding .event-divider {
+  background: var(--gate-gold-muted);
+}
+
+.event-card--wedding .event-venue {
+  color: var(--gate-gold);
+}
+
+.event-card--wedding .event-city {
+  color: rgba(245, 239, 226, 0.78);
+}
+
+.event-card--wedding .btn-outline-gold {
+  border-color: var(--gate-gold-muted);
+  color: var(--gate-gold);
+}
+
+.event-card--wedding .btn-outline-gold:hover {
+  background: var(--gate-gold);
+  border-color: var(--gate-gold);
+  color: var(--burgundy);
+}
+
+.event-card--wedding .reserved-photo-placeholder {
+  background: radial-gradient(circle at center, #5e0d15 0%, #290406 100%);
+  border-color: rgba(230, 196, 141, 0.6);
+}
+
+.event-card--wedding .reserved-monogram {
+  color: var(--envelope-ivory);
+}
+
+.event-card--wedding .reserved-caption {
+  color: var(--gate-gold);
+}
+
+.event-card--wedding .reserved-sub {
+  color: rgba(245, 239, 226, 0.75);
+}
