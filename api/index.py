@@ -4,7 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 
 app = FastAPI(
-    title="Nischal & Mahak Wedding Invitation API",
+    title="Nishchal & Mahak Wedding Invitation API",
     version="1.0.0",
 )
 
@@ -24,8 +24,8 @@ def build_maps_url(query: str) -> str:
 WEDDING_DATA = {
     "couple": {
         "groom": {
-            "firstName": "Nischal",
-            "fullName": "Nischal Srivastav",
+            "firstName": "Nishchal",
+            "fullName": "Nishchal Srivastav",
             "relation": "Son of",
             "parents": "Umesh Chandra Srivastav & Suchitra Srivastav",
             "photo": "/assets/images/img_5.jpg",
@@ -93,10 +93,10 @@ WEDDING_DATA = {
         },
     },
     "memories": [
-        {"src": "/assets/images/img_6.jpg", "alt": "Nischal candid evening moment"},
-        {"src": "/assets/images/img_7.jpg", "alt": "Nischal and Mahak together on stage"},
-        {"src": "/assets/images/img_8.jpg", "alt": "Nischal and Mahak temple visit"},
-        {"src": "/assets/images/img_10.jpg", "alt": "Nischal portrait in black sherwani"},
+        {"src": "/assets/images/img_6.jpg", "alt": "Nishchal candid evening moment"},
+        {"src": "/assets/images/img_7.jpg", "alt": "Nishchal and Mahak together on stage"},
+        {"src": "/assets/images/img_8.jpg", "alt": "Nishchal and Mahak temple visit"},
+        {"src": "/assets/images/img_10.jpg", "alt": "Nishchal portrait in black sherwani"},
         {"src": "/assets/images/img-9.jpg", "alt": "Mahak twirling in champagne lehenga"},
         {"src": "/assets/images/img_2.jpg", "alt": "Mahak smiling in red striped attire"},
         {"src": "/assets/images/img_11.jpg", "alt": "Mahak in floral pink and maroon ensemble"},
